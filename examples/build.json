@@ -1,0 +1,1 @@
+{"log":"src/app.ts(4,8): error TS2322: Type mismatch\nsrc/app.ts(4,8): error TS2322: Type mismatch\n> Task :app:compileDebugKotlin FAILED\nSome additional context\nBUILD FAILED in 3s","complete":false,"max_chars":8000}
