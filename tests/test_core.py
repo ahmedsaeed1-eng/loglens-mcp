@@ -43,3 +43,7 @@ class Summary(unittest.TestCase):
         self.assertEqual(sum(c[k] for k in ("blank_lines","summary_lines","unknown_lines","diagnostic_lines")),c["input_lines"])
         self.assertEqual(sum(d["count"] for d in r["diagnostics"])+r["omitted"]["diagnostic_lines"],c["diagnostic_lines"])
         self.assertEqual(len(r["unknown"])+r["omitted"]["unknown_lines"],c["unknown_lines"])
+
+    def test_summary_must_show_pass_evidence(self):
+        self.assertEqual(summarize("Tests: 3 total",True)["status"],"incomplete")
+        self.assertEqual(summarize("===== 1 passed, 2 warnings in 0s =====",True)["status"],"diagnostics_detected")
