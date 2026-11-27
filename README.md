@@ -45,7 +45,7 @@ limited to 220 characters plus an ellipsis.
 
 Output status `no_recognized_diagnostics` is not a successful build verdict.
 It requires the caller to explicitly attest the input is complete, a recognized
-summary line, and no diagnostics, unknown content or omissions. If there are
+positive summary line, and no diagnostics, unknown content or omissions. If there are
 recognized failures, `diagnostics_detected` is reported even for incomplete
 input; consult `coverage.incomplete` separately. Missing or truncated evidence
 never becomes a clean result.
