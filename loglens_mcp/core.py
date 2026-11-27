@@ -20,7 +20,8 @@ PATTERNS=[
 ANSI=re.compile(r"\x1b\[[0-9;]*m")
 CONTROL=re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 SUMMARY=re.compile(r"^\s*(?:=+\s*(?:\d+\s+(?:passed|failed|errors?|skipped|warnings?)\b[^=]*)=+|(?:Test Suites|Tests|Snapshots|Time):\s+.+|BUILD (?:SUCCESSFUL|FAILED)(?: in .*)?|(?:✓|✔)\s+.*)$")
-FAIL_SUMMARY=re.compile(r"\b(?:[1-9]\d*\s+(?:failed|errors?)|BUILD FAILED)\b",re.I)
+FAIL_SUMMARY=re.compile(r"\b(?:[1-9]\d*\s+(?:failed|errors?|warnings?)|BUILD FAILED)\b",re.I)
+PASS_SUMMARY=re.compile(r"\b(?:[1-9]\d*\s+passed|BUILD SUCCESSFUL)\b",re.I)
 
 def safe_text(line):
     return CONTROL.sub(lambda m:f"\\x{ord(m.group()):02x}",ANSI.sub("",line))
@@ -61,6 +62,7 @@ def summarize(log,complete=False,max_chars=16000):
     error_count=0
     warning_count=0
     fail_summary=False
+    pass_summary=False
     clipped_count=0
     for n,raw in enumerate(lines,1):
         line=safe_text(raw)
@@ -82,6 +84,7 @@ def summarize(log,complete=False,max_chars=16000):
         elif SUMMARY.fullmatch(line):
             summary_count+=1
             fail_summary |= bool(FAIL_SUMMARY.search(line))
+            pass_summary |= bool(PASS_SUMMARY.search(line))
             summaries.append({"line":n,"excerpt":clipped(line),"excerpt_truncated":len(line)>MAX_EXCERPT})
         else:
             unknown_count+=1
@@ -102,8 +105,8 @@ def summarize(log,complete=False,max_chars=16000):
     def status():
         omitted=result["omitted"]
         incomplete=(not complete or unknown_count or clipped_count or any(omitted.values()))
-        result["status"]="diagnostics_detected" if error_count or warning_count or fail_summary else "incomplete" if incomplete or not summary_count else "no_recognized_diagnostics"
-        result["coverage"]["incomplete"]=bool(incomplete or not summary_count)
+        result["status"]="diagnostics_detected" if error_count or warning_count or fail_summary else "incomplete" if incomplete or not pass_summary else "no_recognized_diagnostics"
+        result["coverage"]["incomplete"]=bool(incomplete or not pass_summary)
     status(); metrics()
     if len(serialize(result))>max_chars: raise ValueError("Budget too small for coverage metadata")
     rank={"error":0,"warning":1,"info":2}
