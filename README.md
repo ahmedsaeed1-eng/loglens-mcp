@@ -2,6 +2,8 @@
 
 # LogLens MCP
 
+<!-- mcp-name: io.github.ahmedsaeed1-eng/loglens-mcp -->
+
 **Keep the evidence. Bound the output. Make omissions visible.**
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/loglens-mcp?style=flat-square&color=f4ae62)](https://github.com/ahmedsaeed1-eng/loglens-mcp/stargazers) [![CI](https://github.com/ahmedsaeed1-eng/loglens-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/loglens-mcp/actions/workflows/ci.yml)
@@ -121,3 +123,15 @@ CI is configured for Python 3.10/3.12 on Windows, Linux and macOS.
 Remote workflow status is reflected by its live badge.
 
 MIT. [License](LICENSE) · [Credits](THIRD_PARTY.md)
+
+## Distribution and MCP launch
+
+After installation, `loglens-mcp` starts the same stdio MCP server as the module invocation above.
+Once the version is published to PyPI, an MCP client with `uvx` can launch it using:
+
+```sh
+uvx loglens-mcp==0.1.0
+```
+
+This repository contains registry metadata and a manually dispatched packaging workflow.
+Package and MCP registry publication are separate steps; the metadata alone does not publish them.

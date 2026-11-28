@@ -1,5 +1,5 @@
 [build-system]
-requires=["setuptools>=68"]
+requires=["setuptools>=77"]
 build-backend="setuptools.build_meta"
 [project]
 name="loglens-mcp"
@@ -7,7 +7,15 @@ version="0.1.0"
 description="Offline bounded compile and test log summaries"
 readme="README.md"
 requires-python=">=3.10"
-license={file="LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies=["mcp>=1.29,<2"]
+[project.scripts]
+loglens-mcp = "loglens_mcp.__main__:serve"
+
+[project.urls]
+Repository = "https://github.com/ahmedsaeed1-eng/loglens-mcp"
+Issues = "https://github.com/ahmedsaeed1-eng/loglens-mcp/issues"
+
 [tool.setuptools.packages.find]
 include=["loglens_mcp*"]
