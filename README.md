@@ -31,14 +31,17 @@ characters and UTF-8 bytes, not token counts, savings, or cost.
 | Stage | Behavior |
 | --- | --- |
 | Accept | Explicit UTF-8 log string (up to 256 KiB / 10,000 lines) |
-| Recognize | Common TypeScript, Dart, Gradle/Kotlin, pytest, Jest/Vitest line shapes |
+| Recognize | Common TypeScript, Dart, Gradle/Kotlin, pytest, Jest/Vitest, Rust compiler and Go test failure line shapes |
 | Group | Exact repeated raw diagnostic lines, not inferred root cause |
 | Preserve | Source line numbers, excerpts, raw-line SHA-256 identity |
 | Bound | Explicit omission counts, coverage totals, maximum JSON characters |
 | Report | Diagnostics detected, incomplete, or no recognized diagnostic lines |
 
 The parser is deliberately conservative and line-oriented. It does not parse
-all tool versions, stack traces or multiline exceptions. Unknown lines are
+all tool versions, stack traces or multiline exceptions. Rust diagnostic headers
+retain the compiler code when present; source pointers remain separate evidence.
+Go recognizes standard failing test, example, benchmark and fuzz headers, not
+arbitrary package output. Unknown lines are
 not discarded silently; they are counted and some are included with evidence
 line numbers. ANSI color codes are stripped for display and other control
 characters escaped; raw grouping still uses the original line. Each group

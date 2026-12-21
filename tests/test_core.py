@@ -10,6 +10,23 @@ class Summary(unittest.TestCase):
         self.assertEqual(result["diagnostics"][0]["count"],2)
         self.assertEqual(result["unknown"][0]["line"],7)
         self.assertEqual(result["status"],"diagnostics_detected")
+    def test_go_and_rust_diagnostics(self):
+        result=summarize("\n".join([
+            "error[E0382]: borrow of moved value",
+            "  --> src/main.rs:4:5",
+            "warning: unused variable",
+            "--- FAIL: TestRenew/subcase (0.00s)",
+            "--- PASS: TestOther (0.00s)",
+        ]),True)
+        self.assertEqual(result["status"],"diagnostics_detected")
+        self.assertEqual(result["coverage"]["error_lines"],2)
+        self.assertEqual(result["coverage"]["warning_lines"],1)
+        self.assertEqual([(d["family"],d["lines"]) for d in result["diagnostics"]],
+                         [("rust",[1]),("go",[4]),("rust",[3])])
+        self.assertEqual(result["diagnostics"][0]["code"],"E0382")
+        self.assertEqual(result["diagnostics"][1]["location"],"TestRenew/subcase")
+        self.assertEqual([x["line"] for x in result["unknown"]],[2,5])
+
     def test_never_clean_incomplete(self):
         for text in ("unknown","", "BUILD SUCCESSFUL in 3s\nunknown"):
             self.assertEqual(summarize(text,True)["status"],"incomplete")
