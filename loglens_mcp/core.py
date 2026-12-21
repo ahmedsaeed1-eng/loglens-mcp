@@ -16,6 +16,8 @@ PATTERNS=[
     ("gradle",re.compile(r"^(?P<severity>e|w):\s*(?P<location>.+?:\d+:\d+):?\s*(?P<message>.+)$")),
     ("pytest",re.compile(r"^(?P<severity>FAILED|ERROR)\s+(?P<location>[^\s]+)(?:\s+-\s+(?P<message>.*))?$")),
     ("jest-vitest",re.compile(r"^\s*(?P<severity>FAIL)\s+(?P<location>[^\s]+)(?:\s+(?P<message>.*))?$")),
+    ("rust",re.compile(r"^(?P<severity>error|warning)(?:\[(?P<code>E\d{4})\])?:\s+(?P<message>.+)$")),
+    ("go",re.compile(r"^--- (?P<severity>FAIL):\s+(?P<location>Test\S+|Example\S+|Benchmark\S+|Fuzz\S+)(?:\s+\(\d+(?:\.\d+)?s\))?\s*$")),
 ]
 ANSI=re.compile(r"\x1b\[[0-9;]*m")
 CONTROL=re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
